@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Watch Ultra Option 5</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050606;
+      --panel: rgba(255, 255, 255, 0.058);
+      --line: rgba(255, 255, 255, 0.14);
+      --text: #f6fbf6;
+      --muted: rgba(246, 251, 246, 0.58);
+      --soft: rgba(246, 251, 246, 0.42);
+      --green: #48f071;
+      --amber: #ffae2e;
+      --red: #ff4b4b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #181a1d;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    }
+
+    .watch {
+      width: 410px;
+      height: 502px;
+      border-radius: 86px;
+      padding: 18px 17px 16px;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(72, 240, 113, 0.14), transparent 26%),
+        linear-gradient(180deg, #090b0a 0%, var(--bg) 100%);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 28px 80px rgba(0,0,0,.45), inset 0 0 0 5px rgba(255,255,255,.025);
+      overflow: hidden;
+      color: var(--text);
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin: 12px 0 13px;
+    }
+
+    .title {
+      display: grid;
+      gap: 3px;
+    }
+
+    .plan {
+      font-size: 27px;
+      line-height: 1;
+      font-weight: 750;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      margin-top: 1px;
+      padding: 6px 9px 5px;
+      border-radius: 7px;
+      background: var(--green);
+      color: #031006;
+      font: 800 13px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    }
+
+    .modules {
+      display: grid;
+      gap: 12px;
+    }
+
+    .module {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 15px 14px;
+      background: var(--panel);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kind {
+      font-size: 20px;
+      font-weight: 820;
+    }
+
+    .remaining {
+      font-size: 40px;
+      font-weight: 860;
+      line-height: 0.9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .remaining span {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 760;
+      margin-left: 3px;
+    }
+
+    .segments {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 4px;
+      height: 18px;
+      margin-bottom: 11px;
+    }
+
+    .segments i {
+      border-radius: 4px;
+      background: rgba(255,255,255,.12);
+    }
+
+    .green i.on { background: var(--green); box-shadow: 0 0 16px rgba(72,240,113,.18); }
+    .amber i.on { background: var(--amber); box-shadow: 0 0 16px rgba(255,174,46,.15); }
+
+    .module-bottom {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 680;
+    }
+
+    .strip {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 690;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .done { color: var(--green); }
+    .dim { color: var(--soft); }
+  </style>
+</head>
+<body>
+  <main class="watch" aria-label="Codex Pro Apple Watch Ultra usage dashboard">
+    <section class="header">
+      <div class="title">
+        <div class="plan">Codex Pro</div>
+        <div class="sub">剩余额度仪表盘</div>
+      </div>
+      <div class="badge">ULTRA</div>
+    </section>
+
+    <section class="modules">
+      <article class="module">
+        <div class="module-top">
+          <div class="kind">5小时</div>
+          <div class="remaining">92<span>%</span></div>
+        </div>
+        <div class="segments green">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+        </div>
+        <div class="module-bottom">
+          <span>已用 8%</span>
+          <span>03:42 后重置</span>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="module-top">
+          <div class="kind">7天</div>
+          <div class="remaining">68<span>%</span></div>
+        </div>
+        <div class="segments amber">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="module-bottom">
+          <span>已用 32%</span>
+          <span>周一 18:13</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="strip">
+      <div class="row">
+        <span class="done">● 最近完成 18:42</span>
+        <span>credits 0</span>
+      </div>
+      <div class="row dim">
+        <span>更新 18:25</span>
+        <span>手动刷新</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
