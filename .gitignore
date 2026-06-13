@@ -25,5 +25,11 @@ tmp-*.json
 *.log
 *.crash
 
+# Local video tooling
+node_modules/
+package-lock.json
+content/raw-video/
+content/exports/
+
 # macOS
 .DS_Store
